@@ -11,16 +11,29 @@ android {
         applicationId = "com.albertberbesi.kinetta"
         minSdk = 24
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
+    }
+
+    // Llave fija: así cada APK nuevo se instala encima del anterior sin desinstalar.
+    signingConfigs {
+        create("fija") {
+            storeFile = file("kinetta.jks")
+            storePassword = "kinetta2026"
+            keyAlias = "kinetta"
+            keyPassword = "kinetta2026"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("fija")
+        }
         release {
             isMinifyEnabled = false
             // Firma de prueba para poder instalar el APK directo (sin Play Store).
             // Para publicar en Play Store, crea tu propia llave en Build > Generate Signed Bundle / APK.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("fija")
         }
     }
     compileOptions {
