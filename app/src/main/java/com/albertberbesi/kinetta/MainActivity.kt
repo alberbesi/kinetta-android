@@ -32,6 +32,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this).apply {
+            isVerticalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = android.view.View.OVER_SCROLL_NEVER
+            setOnLongClickListener { true }
+            isLongClickable = false
             setBackgroundColor(Color.parseColor("#0E1211"))
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
         }
